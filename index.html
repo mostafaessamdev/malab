@@ -156,7 +156,8 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const KEY='malab.v1';
 const money=n=>Number(Math.round(n||0)).toLocaleString('en-US')+' ج.م';
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const todayISO=new Date().toISOString().slice(0,10);
+const localISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+const todayISO=localISO();
 const HOURS=[14,15,16,17,18,19,20,21,22];
 const PITCHES=[
   {id:'p1',name:'ملعب 1 — بادل',day:350,night:450},
